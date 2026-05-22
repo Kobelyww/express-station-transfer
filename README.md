@@ -57,7 +57,7 @@ docker compose up -d --build
 ## 项目结构
 
 ```
-zjj/
+express-station-transfer/
 ├── backend/          # Spring Boot：controller → service → mapper
 ├── frontend/         # Vue3 页面：station / dispatch / mobile / stats
 ├── sim-vehicle/      # 模拟无人车 GPS 上报客户端
