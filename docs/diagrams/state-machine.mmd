@@ -1,0 +1,17 @@
+stateDiagram-v2
+  [*] --> PENDING_ASSIGN: 站点创建调拨单
+  PENDING_ASSIGN --> ASSIGNED: 调度员分配无人车
+  ASSIGNED --> IN_TRANSIT: 首次 GPS 上报
+  IN_TRANSIT --> ARRIVED: progress 达到 100%
+  ARRIVED --> SIGNED: 到达站正常签收
+  ARRIVED --> ERROR: 异常签收
+  SIGNED --> [*]: 释放车辆 IDLE
+  ERROR --> [*]: 登记 error_report
+
+  note right of PENDING_ASSIGN
+    生成 order_no 与 sign_token
+  end note
+  note right of IN_TRANSIT
+    每 5 秒写入 trajectory_point
+    WebSocket 推送监控页
+  end note

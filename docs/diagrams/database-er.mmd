@@ -1,0 +1,27 @@
+erDiagram
+    station ||--o{ sys_user : has
+    station ||--o{ transfer_order : from_station
+    station ||--o{ transfer_order : to_station
+    transfer_order ||--o{ package_item : contains
+    transfer_order ||--o| transport_task : has
+    transfer_order ||--o| sign_record : signed
+    vehicle ||--o{ transport_task : executes
+    transport_task ||--o{ trajectory_point : tracks
+
+    station {
+        bigint id PK
+        varchar name
+    }
+    transfer_order {
+        bigint id PK
+        varchar order_no
+        varchar status
+    }
+    vehicle {
+        bigint id PK
+        varchar code
+    }
+    transport_task {
+        bigint id PK
+        bigint order_id FK
+    }

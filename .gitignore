@@ -1,0 +1,30 @@
+# Dependencies & build
+node_modules/
+target/
+dist/
+__pycache__/
+*.pyc
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Test artifacts
+screenshots/test-results/
+agent-test/node_modules/
+frontend/node_modules/
+
+# Thesis / paper (not uploaded to GitHub)
+thesis/
+*.docx
+*.pdf
+wz/
+
+# LaTeX aux
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz

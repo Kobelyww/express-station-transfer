@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" font-family="sans-serif" font-size="13">
+  <rect width="700" height="300" fill="#f8fafc"/>
+  <text x="350" y="28" text-anchor="middle" font-size="16" font-weight="bold">Docker Compose èr¶„</text>
+  <rect x="280" y="50" width="140" height="50" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="350" y="80" text-anchor="middle">(7OÈh :80</text>
+  <rect x="280" y="130" width="140" height="50" rx="6" fill="#bbf7d0" stroke="#16a34a"/>
+  <text x="350" y="155" text-anchor="middle">frontend</text>
+  <text x="350" y="172" text-anchor="middle">Nginx</text>
+  <rect x="80" y="210" width="120" height="50" rx="6" fill="#bbf7d0" stroke="#16a34a"/>
+  <text x="140" y="240" text-anchor="middle">backend:8080</text>
+  <rect x="280" y="210" width="120" height="50" rx="6" fill="#fde68a" stroke="#d97706"/>
+  <text x="340" y="240" text-anchor="middle">mysql:3306</text>
+  <rect x="480" y="210" width="120" height="50" rx="6" fill="#e9d5ff" stroke="#9333ea"/>
+  <text x="540" y="240" text-anchor="middle">sim-vehicle</text>
+  <path d="M350 100 L350 130" stroke="#333" marker-end="url(#a)"/>
+  <path d="M350 180 L140 210" stroke="#333" marker-end="url(#a)"/>
+  <path d="M350 180 L340 210" stroke="#333" marker-end="url(#a)"/>
+  <path d="M350 180 L540 210" stroke="#333" marker-end="url(#a)"/>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6z" fill="#333"/></marker></defs>
+</svg>

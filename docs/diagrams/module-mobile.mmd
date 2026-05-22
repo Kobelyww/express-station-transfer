@@ -1,0 +1,18 @@
+flowchart LR
+  subgraph Mobile["移动签收 Sign.vue"]
+    S1["到达站登录 station_b"]
+    S2["输入 sign_token 或单号"]
+    S3["正常签收 / 异常签收"]
+    S4["操作结果提示"]
+  end
+
+  subgraph API["SignService"]
+    P1["POST /sign/confirm"]
+    P2["校验 to_station_id"]
+    P3["写 sign_record"]
+    P4["status → SIGNED 或 ERROR"]
+    P5["vehicle → IDLE"]
+  end
+
+  S1 --> S2 --> S3 --> P1
+  P1 --> P2 --> P3 --> P4 --> P5 --> S4

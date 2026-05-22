@@ -1,0 +1,14 @@
+sequenceDiagram
+  participant A as 出发站
+  participant D as 调度员
+  participant V as 无人车
+  participant B as 到达站
+  participant S as 系统
+
+  A->>S: 创建调拨单
+  D->>S: 分配无人车
+  V->>S: 上报GPS每5秒
+  S->>D: WebSocket推送轨迹
+  V->>S: 到达(progress=100%)
+  B->>S: 扫码/单号签收
+  S->>S: 更新台账与KPI

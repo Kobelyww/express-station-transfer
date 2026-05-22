@@ -1,0 +1,5 @@
+flowchart LR
+  User[用户浏览器] --> Nginx[frontend Nginx :80]
+  Nginx --> Backend[backend :8080]
+  Backend --> MySQL[mysql :3306]
+  Sim[sim-vehicle] --> Backend

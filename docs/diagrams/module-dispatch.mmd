@@ -1,0 +1,26 @@
+flowchart TB
+  subgraph Dispatch["调度端模块"]
+    V["Vehicles.vue\n无人车档案 IDLE/TRANSPORT"]
+    A["Assign.vue\n待分配单 + 选车"]
+    M["Monitor.vue\n在途列表 + Leaflet 地图"]
+  end
+
+  subgraph APIs["REST / WebSocket"]
+    R1["GET/PUT /vehicles"]
+    R2["POST /tasks/assign"]
+    R3["GET /tasks/monitoring"]
+    R4["GET /tasks/{id}/trajectory"]
+    R5["WS /ws/trajectory/{taskId}"]
+  end
+
+  subgraph Backend["TaskService"]
+    B1["校验 PENDING_ASSIGN + IDLE"]
+    B2["创建 transport_task"]
+    B3["reportLocation 写轨迹"]
+    B4["WebSocket 广播"]
+  end
+
+  V --> R1
+  A --> R2 --> B1 --> B2
+  M --> R3 & R4 & R5
+  B3 --> B4 --> M

@@ -1,0 +1,35 @@
+flowchart TB
+  subgraph Client["客户端层"]
+    WEB["Web 管理平台\nVue3 + Element Plus"]
+    H5["移动签收页\nSign.vue"]
+    SIM["模拟无人车\nsimulator.py"]
+  end
+
+  subgraph WebMod["Web 功能模块"]
+    ST["站点端\nOrders.vue"]
+    DS["调度端\nVehicles / Assign / Monitor"]
+    MB["移动签收\n/mobile/sign"]
+    STT["统计端\nDashboard / Ledger"]
+  end
+
+  subgraph Server["服务层 Spring Boot"]
+    AUTH["认证\nAuthService + JWT"]
+    ORD["调拨单\nOrderService"]
+    TSK["运输任务\nTaskService"]
+    SIG["签收\nSignService"]
+    KPI["统计\nStatsService"]
+    WS["轨迹推送\nWebSocket"]
+    SIMC["模拟接入\nSimVehicleController"]
+  end
+
+  subgraph Data["数据层 MySQL"]
+    DB[("station / transfer_order\nvehicle / transport_task\ntrajectory_point / sign_record")]
+  end
+
+  WEB --> ST & DS & STT
+  H5 --> MB
+  ST & DS & STT & MB --> AUTH & ORD & TSK & SIG & KPI
+  SIM --> SIMC
+  SIMC --> TSK
+  TSK --> WS
+  AUTH & ORD & TSK & SIG & KPI --> DB

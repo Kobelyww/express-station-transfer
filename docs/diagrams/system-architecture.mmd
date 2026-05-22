@@ -1,0 +1,21 @@
+flowchart TB
+  subgraph clients [客户端层]
+    Web[Web管理平台 Vue3+Element Plus]
+    Mobile[移动签收 H5]
+    Sim[模拟无人车 Python]
+  end
+  subgraph server [服务层]
+    API[Spring Boot REST API]
+    WS[WebSocket 轨迹推送]
+    Adapter[无人车适配层 /sim]
+  end
+  subgraph storage [数据层]
+    DB[(MySQL 8)]
+  end
+  Web --> API
+  Mobile --> API
+  Sim --> Adapter
+  Adapter --> API
+  API --> DB
+  Adapter --> WS
+  WS --> Web

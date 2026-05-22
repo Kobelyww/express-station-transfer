@@ -1,0 +1,25 @@
+flowchart LR
+  subgraph Station["站点端模块 Orders.vue"]
+    L1["登录 station_a"]
+    L2["调拨单列表\n按 status 筛选"]
+    L3["创建对话框\n选择目的站 / 件量 / 类型"]
+    L4["提交 CreateOrderRequest"]
+    L5["展示签收码 sign_token"]
+  end
+
+  subgraph API["后端接口"]
+    A1["POST /auth/login"]
+    A2["GET /transfer-orders"]
+    A3["POST /transfer-orders"]
+    A4["GET /stations"]
+  end
+
+  subgraph DB["数据变更"]
+    D1["transfer_order\nstatus=PENDING_ASSIGN"]
+    D2["order_status_log"]
+  end
+
+  L1 --> A1 --> L2
+  L2 --> A2
+  L3 --> A4
+  L4 --> A3 --> D1 --> D2 --> L5
